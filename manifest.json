@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Fix Mac Home and End Keys",
+  "description": "Makes Home and End keys move to line start/end in text fields on macOS",
+  "author": "ZingLab.com",
+  "website": "https://zinglab.com/",
+  "version": "1.0",
+  "icons": {
+    "48": "icon_48.png",
+    "96": "icon_96.png",
+    "256": "icon_256.png"    
+  },
+  "browser_specific_settings": {
+  "gecko": {
+    "id": "fixmachome@zinglab.com",
+    "strict_min_version": "142.0",
+      "data_collection_permissions": {
+      "required": ["none"]
+    }
+   }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
